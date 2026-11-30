@@ -27,6 +27,8 @@ export function storeAttachments(records=[],removeIds=[]){
     transaction.onabort=()=>reject(transaction.error||new Error('Local file storage update was cancelled.'));
   }));
 }
+// The stored record {id, name, type, size, blob}, or null.
+export const readAttachment=id=>getAttachment(id);
 function getAttachment(id){
   return db().then(db=>new Promise((resolve,reject)=>{
     const request=db.transaction('files','readonly').objectStore('files').get(id);

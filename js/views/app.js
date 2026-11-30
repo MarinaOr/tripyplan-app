@@ -39,7 +39,8 @@ function tripList(){
     <div class="trip-card-body"><b>${esc(x.name)}</b><span class="mut">${dateRange(x)||'No dates yet'}${x.country?` · ${esc(x.country)}`:''}</span><span class="mut">${x.items.length} ${plural(x.items.length,'thing')} saved</span></div></button>`;
   }).join('');
   return `<header class="home-head"><div><p class="eyebrow">TripyPlan</p><h1>${esc(person().name)}’s trips</h1><p class="mut">Where to go, where to sleep and how to get there, in one place.</p></div>
-    <div class="top-actions">${personChip()}${installButton()}<button class="ghost btn" data-act="manageCategories">Categories</button><button class="btn" data-act="newTrip">+ New trip</button></div></header>`+
+    <div class="top-actions">${personChip()}${installButton()}<button class="ghost btn" data-act="manageCategories">Categories</button><button class="ghost btn" data-act="importTrip" title="Open a trip saved with “Send to another device”">Import a trip</button><button class="btn" data-act="newTrip">+ New trip</button></div></header>
+    <input id="tripFile" type="file" accept=".json,application/json" hidden>`+
     (mine.length?`<div class="trip-grid">${cards}<button class="trip-card new-trip" data-act="newTrip"><span class="plus" aria-hidden="true">+</span><b>Plan a new trip</b></button></div>`
       :`<div class="empty welcome"><b>No trips yet</b><p>Create a trip, then save places, stays, tickets and links into it. TripyPlan works out where you sleep each night and how to get between places.</p><button class="btn" data-act="newTrip">+ Plan your first trip</button></div>`);
 }
@@ -49,7 +50,7 @@ function tripHeader(t){
   const stat=(value,label)=>`<span class="hero-stat"><b>${value}</b> ${label}</span>`;
   return `<header class="trip-hero" data-banner="${esc(bannerTitles(t))}"><div class="hero-bar"><button class="hero-btn" data-act="home">← Trips</button>
     <div class="hero-actions"><button class="hero-btn" data-act="editTrip">Edit trip</button><details class="more-menu" data-act="menu"><summary class="hero-btn" aria-label="More: export and import">⋯</summary>
-    <div class="more-list"><button type="button" data-act="exportCsv">Export CSV</button><button type="button" data-act="exportXlsx">Export Excel</button><button type="button" data-act="importCsv">Import CSV</button><button type="button" data-act="importExcel">Import Excel</button>${S.people.length>1?'<button type="button" data-act="copyTrip">Copy to someone else…</button>':''}</div></details></div></div>
+    <div class="more-list"><button type="button" data-act="exportCsv">Export CSV</button><button type="button" data-act="exportXlsx">Export Excel</button><button type="button" data-act="importCsv">Import CSV</button><button type="button" data-act="importExcel">Import Excel</button><button type="button" data-act="sendTrip">Send to another device…</button>${S.people.length>1?'<button type="button" data-act="copyTrip">Copy to someone else…</button>':''}</div></details></div></div>
     <div class="hero-text">${when?`<span class="hero-pill">${esc(when)}</span>`:''}<h1>${esc(t.name)}</h1><p>${dateRange(t)||'Set dates to see your calendar'}${t.country?` · ${esc(t.country)}`:''}</p>
     <div class="hero-stats">${stats.days?stat(stats.days,plural(stats.days,'day')):''}${stat(stats.places,plural(stats.places,'place'))}${stats.stays?stat(`${stats.staysBooked}/${stats.stays}`,'stays booked'):''}${stats.journeys?stat(`${stats.journeysChosen}/${stats.journeys}`,'journeys chosen'):''}</div></div>
     <a class="hero-credit" target="_blank" rel="noopener" hidden></a></header>

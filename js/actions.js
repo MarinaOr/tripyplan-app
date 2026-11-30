@@ -13,6 +13,7 @@ import {addFromGuide,closePhoto,openGuide,openPhoto,stepPhoto} from './views/gui
 import {applyPlan,planDialog,removePlan,usePlan} from './views/plan.js';
 import {addPerson,choosePerson,copyTripDialog,copyTripTo,deletePerson,pickPerson,renamePerson} from './views/people.js';
 import {installApp} from './pwa.js';
+import {chooseTripFile,importTripFile,sendTrip} from './views/transfer.js';
 import {findStay,nightDialog,resetGuests,resetStaySearch,saveStay,setGuests,setNight,setStaySearch} from './views/stays.js';
 import {chooseTransport,transportDialog} from './views/transport.js';
 import {chooseOption,deleteOption,duplicateOption,editCell,editOption,importDialog,optionForm,readPages,setHidden,showAllOptions,vote} from './views/compare.js';
@@ -40,6 +41,8 @@ const ACTIONS={
   copyTrip:()=>copyTripDialog(),
   copyTripTo:el=>copyTripTo(el.dataset.id),
   installApp:()=>installApp(),
+  sendTrip:()=>sendTrip(),
+  importTrip:()=>chooseTripFile(),
 
   // Navigation and view state (session UI; saving it is best-effort)
   newTrip:()=>tripForm(),
@@ -246,5 +249,6 @@ export function wireEvents(){
     if(!file)return;
     if(e.target.id==='importFile')importFile(file,'csv');
     if(e.target.id==='importExcelFile')importFile(file,'excel');
+    if(e.target.id==='tripFile')importTripFile(file);
   });
 }
