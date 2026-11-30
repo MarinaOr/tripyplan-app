@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TripyPlan – trip planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3a5bf0">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<dialog id="dlg-categories"></dialog>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<!-- ES modules: must be served over HTTP (a Start TripyPlan launcher); browsers block them from file:// -->
+<script>if(location.protocol==='file:')document.getElementById('app').innerHTML='<div class="empty">TripyPlan can’t run when this file is opened directly. Close this tab and double-click “Start TripyPlan (Python).cmd” in the planner folder.</div>'</script>
+<script type="module" src="js/main.js"></script>
+<noscript>TripyPlan needs JavaScript.</noscript>
+</body>
+</html>
